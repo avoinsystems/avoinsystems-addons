@@ -23,13 +23,15 @@ class TestFinnishInvoicePdf(AccountTestInvoicingCommon):
             ],
         )
 
-        pdf, _report_type = (
-            self.env["ir.actions.report"]
-            .with_context(force_report_rendering=True)
-            ._render_qweb_pdf(
-                "l10n_fi_invoice.report_invoice_finnish", (short_invoice + long_invoice).ids
+        with self.allow_pdf_render():
+            pdf, _report_type = (
+                self.env["ir.actions.report"]
+                .with_context(force_report_rendering=True)
+                ._render_qweb_pdf(
+                    "l10n_fi_invoice.report_invoice_finnish",
+                    (short_invoice + long_invoice).ids,
+                )
             )
-        )
 
         pages = OdooPdfFileReader(io.BytesIO(pdf), strict=False).pages
         pages_with_form = [page for page in pages if "Debtor" in page.extract_text()]
