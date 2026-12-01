@@ -4,7 +4,7 @@
 # noinspection PyStatementEffect
 {
     "name": "Finnish Invoice",
-    "version": "19.0.1.3.1",
+    "version": "19.0.1.4.0",
     "author": "Avoin.Systems",
     "category": "Localization",
     "website": "https://avoin.systems",

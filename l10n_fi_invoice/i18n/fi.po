@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-26 14:51+0000\n"
-"PO-Revision-Date: 2026-06-26 14:51+0000\n"
+"POT-Creation-Date: 2026-12-01 12:05+0000\n"
+"PO-Revision-Date: 2026-12-01 12:05+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -54,6 +54,11 @@ msgstr "<span>Laskun numero</span>"
 #: model_terms:ir.ui.view,arch_db:l10n_fi_invoice.report_invoice_finnish_document
 msgid "<span>Payment reference</span>"
 msgstr "<span>Maksun viite</span>"
+
+#. module: l10n_fi_invoice
+#: model_terms:ir.ui.view,arch_db:l10n_fi_invoice.report_invoice_finnish_document
+msgid "<strong class=\"d-block mt-3\">Delivery Address</strong>"
+msgstr "<strong class=\"d-block mt-3\">Toimitusosoite</strong>"
 
 #. module: l10n_fi_invoice
 #: model_terms:ir.ui.view,arch_db:l10n_fi_invoice.report_invoice_finnish_document
@@ -290,7 +295,7 @@ msgstr ""
 #. module: l10n_fi_invoice
 #: model_terms:ir.ui.view,arch_db:l10n_fi_invoice.report_invoice_finnish_document
 msgid "Total amount in words: <br/>"
-msgstr "Summa sanoina <br />"
+msgstr "Summa sanoina <br/>"
 
 #. module: l10n_fi_invoice
 #: model:ir.model.fields,field_description:l10n_fi_invoice.field_res_company__l10n_fi_invoice_set_default
