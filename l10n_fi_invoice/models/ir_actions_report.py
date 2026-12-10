@@ -95,8 +95,12 @@ class IrActionsReport(models.Model):
         )
         links.remove(anchor)
         offset = BANK_TRANSFER_FORM_BOTTOM_MARGIN - float(anchor.get_object()['/Rect'][1])
-        form_page.add_transformation((1, 0, 0, 1, 0, offset))
-        self._l10n_fi_shift_links(links, offset)
+        # A binary float becomes its full decimal expansion in the content
+        # stream. Acrobat stops painting the page at that token, so the bank
+        # transfer form stays blank. A short decimal string stays short.
+        shift = f"{offset:.2f}"
+        form_page.add_transformation((1, 0, 0, 1, 0, shift))
+        self._l10n_fi_shift_links(links, float(shift))
 
         output_pdf = OdooPdfFileWriter()
         output_pdf.appendPagesFromReader(invoice_pdf)
@@ -116,6 +120,9 @@ class IrActionsReport(models.Model):
         for link in links:
             annotation = link.get_object()
             x1, y1, x2, y2 = (float(value) for value in annotation['/Rect'])
-            annotation[NameObject('/Rect')] = generic.RectangleObject(
-                [x1, y1 + offset, x2, y2 + offset]
-            )
+            annotation[NameObject('/Rect')] = generic.RectangleObject([
+                f"{x1:.2f}",
+                f"{y1 + offset:.2f}",
+                f"{x2:.2f}",
+                f"{y2 + offset:.2f}",
+            ])
