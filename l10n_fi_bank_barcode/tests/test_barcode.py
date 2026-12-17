@@ -104,6 +104,27 @@ class TestBankBarcode(AccountTestInvoicingCommon):
             'payment_reference': '10084579',
             'date': '2018-02-23',
         }, '420344994001157820021762000000000000000010084579180223'),
+        ({
+            # Maximum amount supported by barcode (999999.99)
+            'iban': 'FI2034499400115783',
+            'amount': 999999.99,
+            'payment_reference': '10084579',
+            'date': '2018-02-23',
+        }, '420344994001157839999999900000000000000010084579180223'),
+        ({
+            # Amount at 1 million euros resets amount section to zero
+            'iban': 'FI2034499400115784',
+            'amount': 1000000.00,
+            'payment_reference': '10084579',
+            'date': '2018-02-23',
+        }, '420344994001157840000000000000000000000010084579180223'),
+        ({
+            # Amount over 1 million euros (v5) resets amount section to zero
+            'iban': 'FI2350000110000239',
+            'amount': 1234567.89,
+            'payment_reference': 'RF123891798',
+            'date': '2016-06-09',
+        }, '523500001100002390000000012000000000000003891798160609'),
     ]
 
     def setUp(self):
