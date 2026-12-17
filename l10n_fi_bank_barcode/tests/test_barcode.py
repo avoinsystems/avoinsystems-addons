@@ -19,7 +19,7 @@ class TestBankBarcode(AccountTestInvoicingCommon):
             'amount': 384.70,
             'payment_reference': '902296556534',
             'date': '2016-06-01',
-        },'496572023200534510003847000000000000902296556534160601'),
+        }, '496572023200534510003847000000000000902296556534160601'),
         ({
             # Invalid iban. No FI
             'iban': '9657202320053451',
@@ -114,9 +114,9 @@ class TestBankBarcode(AccountTestInvoicingCommon):
             'name': 'testpartner',
         })
 
-    def _create_invoice(self, invoice_fields):
+    def _create_barcode_invoice(self, invoice_fields):
         acc = self.env['res.partner.bank'].create({
-            'acc_number': invoice_fields['iban'],
+            'account_number': invoice_fields['iban'],
             'bank_bic': 'TESTBANKBIC',
             'partner_id': self.partner.id,
         })
@@ -137,7 +137,12 @@ class TestBankBarcode(AccountTestInvoicingCommon):
         assert self.partner
         barcode_len = 54
         for test_input, expected in self.inputs:
-            result = self._create_invoice(test_input).bank_barcode
-            self.assertEqual(expected, result, 'Invalid bank barcode')
+            result = self._create_barcode_invoice(test_input).bank_barcode
+            self.assertEqual(
+                result,
+                expected,
+                "The barcode is the 54-character Finnish bank barcode for "
+                f"this IBAN, amount, reference, and due date ({test_input!r}).",
+            )
             if result:
                 self.assertEqual(len(result), barcode_len, 'Invalid bank barcode length')

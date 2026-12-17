@@ -51,7 +51,7 @@ class InvoiceBarcode(models.Model):
         self.ensure_one()
         bank_account = self.partner_bank_id
         if bank_account:
-            acc_num = bank_account.sanitized_acc_number
+            acc_num = bank_account.sanitized_account_number
             if len(acc_num) == 18 and acc_num[:2] == 'FI' and acc_num[2:].isdigit():
                 return acc_num[2:]
             return None
