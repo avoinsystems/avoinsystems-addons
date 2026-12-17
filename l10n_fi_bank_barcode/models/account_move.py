@@ -18,7 +18,6 @@
 #    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 ##############################################################################
-import math
 from odoo import models, fields, api
 
 
@@ -35,10 +34,10 @@ class InvoiceBarcode(models.Model):
         self.ensure_one()
         amount = self.amount_total
         if amount and amount > 0:  # No negative payments
-            snt, eur = math.modf(amount)
-            eur_str = str(int(eur)).rjust(6, '0')
-            snt_str = str(int(round(snt * 100))).rjust(2, '0')
-            return eur_str + snt_str
+            cents = int(round(amount * 100))
+            if cents > 99999999:
+                return '00000000'
+            return str(cents).rjust(8, '0')
         return None
 
     def _get_date_str(self):
@@ -51,7 +50,7 @@ class InvoiceBarcode(models.Model):
         self.ensure_one()
         bank_account = self.partner_bank_id
         if bank_account:
-            acc_num = bank_account.sanitized_acc_number
+            acc_num = bank_account.sanitized_account_number
             if len(acc_num) == 18 and acc_num[:2] == 'FI' and acc_num[2:].isdigit():
                 return acc_num[2:]
             return None
@@ -121,7 +120,8 @@ class InvoiceBarcode(models.Model):
                 inv_ref_str = record._get_fin_ref_str()
 
             if inv_sum_str and inv_date_str and inv_ref_str and inv_iban_str:
-                record.bank_barcode = str(version) + inv_iban_str + \
+                barcode = str(version) + inv_iban_str + \
                     inv_sum_str + inv_extra_str + inv_ref_str + inv_date_str
+                record.bank_barcode = barcode if len(barcode) == 54 else False
             else:
                 record.bank_barcode = False
