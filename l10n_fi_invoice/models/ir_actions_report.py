@@ -87,7 +87,7 @@ class IrActionsReport(models.Model):
         page of ``invoice_stream``. The invoice keeps an invisible form to make
         room for it, so its last page is free at the bottom."""
         invoice_pdf = OdooPdfFileReader(invoice_stream, strict=False)
-        form_page = OdooPdfFileReader(form_stream, strict=False).getPage(0)
+        form_page = OdooPdfFileReader(form_stream, strict=False).pages[0]
         links = form_page['/Annots']
         anchor = next(
             link for link in links
@@ -99,10 +99,10 @@ class IrActionsReport(models.Model):
         self._l10n_fi_shift_links(links, offset)
 
         output_pdf = OdooPdfFileWriter()
-        output_pdf.appendPagesFromReader(invoice_pdf)
-        last_page = output_pdf.getPage(-1)
-        last_page.mergePage(form_page)
-        last_page.compressContentStreams()
+        output_pdf.append_pages_from_reader(invoice_pdf)
+        last_page = output_pdf.pages[-1]
+        last_page.merge_page(form_page)
+        last_page.compress_content_streams()
 
         overlaid_stream = io.BytesIO()
         output_pdf.write(overlaid_stream)
@@ -111,7 +111,7 @@ class IrActionsReport(models.Model):
 
     def _l10n_fi_shift_links(self, links, offset):
         """Shift ``links`` vertically by ``offset`` points, the same way
-        add_transformation shifts the content of their page. mergePage copies
+        add_transformation shifts the content of their page. merge_page copies
         links without moving them along with the content."""
         for link in links:
             annotation = link.get_object()

@@ -1,10 +1,10 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
-# Copyright (C) Avoin.Systems 2020
+# Copyright (C) Avoin.Systems 2020-2026
 
 # noinspection PyStatementEffect
 {
     "name": "Finnish Invoice",
-    "version": "19.0.1.4.0",
+    "version": "20.0.1.0.0",
     "author": "Avoin.Systems",
     "category": "Localization",
     "website": "https://avoin.systems",
